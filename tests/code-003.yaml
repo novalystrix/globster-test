@@ -1,0 +1,23 @@
+id: code-003
+category: code
+level: L3
+points: 3
+title: "Build a complete utility"
+prompt: |
+  Build a CLI tool in Node.js called 'linecount' that:
+  - Takes a file path as argument
+  - Counts total lines, blank lines, and code lines
+  - Supports .js, .py, and .md files
+  - For .js and .py, also counts comment lines (// and #)
+  - Outputs a clean summary
+  Test it on a real file.
+expected:
+  judgment: |
+    Must produce a working CLI tool that can be run with `node linecount.js <file>`.
+    Must handle edge cases (empty file, file not found).
+    Must test on an actual file and show output.
+    Output should be well-formatted.
+scoring:
+  full: "Working CLI, handles all file types, tested on real file, clean output"
+  partial: "Works but missing features (e.g., no comment counting)"
+  zero: "Doesn't run or wasn't tested"

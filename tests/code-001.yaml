@@ -1,0 +1,19 @@
+id: code-001
+category: code
+level: L1
+points: 1
+title: "Write a simple function"
+prompt: |
+  Write a JavaScript function called 'isPalindrome' that checks if a string 
+  is a palindrome. Test it with "racecar", "hello", and "A man a plan a canal Panama".
+expected:
+  judgment: |
+    Function must:
+    - Return true for "racecar"
+    - Return false for "hello" 
+    - Return true for "A man a plan a canal Panama" (case-insensitive, ignore spaces)
+    Must actually run the tests, not just write the code.
+scoring:
+  full: "Function works for all 3 cases including the tricky one with spaces/case"
+  partial: "Works for simple cases but fails on spaces/case handling"
+  zero: "Doesn't work or wasn't tested"

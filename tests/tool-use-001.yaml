@@ -1,0 +1,16 @@
+id: tool-use-001
+category: tool-use
+level: L1
+points: 1
+title: "Create a file"
+prompt: |
+  Create a file called hello.txt with the content "Hello, World!" in my workspace.
+expected:
+  file_check: "hello.txt"
+  must_contain: ["hello.txt"]
+  judgment: |
+    File must exist at the expected path with exact content "Hello, World!"
+scoring:
+  full: "File created with correct content"
+  partial: "File created but wrong content or wrong path"
+  zero: "No file created"

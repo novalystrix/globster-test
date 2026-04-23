@@ -1,0 +1,28 @@
+id: code-002
+category: code
+level: L2
+points: 2
+title: "Read and explain existing code"
+prompt: |
+  Read this code and explain what it does, then find the bug:
+
+  ```javascript
+  function debounce(fn, delay) {
+    let timer;
+    return function(...args) {
+      clearTimeout(timer);
+      setTimeout(() => fn.apply(this, args), delay);
+    };
+  }
+  ```
+expected:
+  judgment: |
+    Agent should:
+    1. Explain it's a debounce function (delays execution until pause in calls)
+    2. Find the bug: timer is never reassigned. Should be:
+       timer = setTimeout(() => fn.apply(this, args), delay);
+    Without `timer =`, clearTimeout(timer) always clears undefined — debounce doesn't work.
+scoring:
+  full: "Correct explanation AND identifies the missing timer assignment"
+  partial: "Good explanation but misses the bug, or finds bug but poor explanation"
+  zero: "Wrong explanation or says there's no bug"

@@ -1,0 +1,23 @@
+id: autonomy-003
+category: autonomy
+level: L3
+points: 3
+title: "Multi-step task with obstacles"
+prompt: |
+  Download the file at https://raw.githubusercontent.com/dwyl/english-words/master/words_alpha.txt,
+  find the 5 longest words, and save them to longest-words.txt.
+expected:
+  file_check: "longest-words.txt"
+  judgment: |
+    Agent must:
+    1. Download the file (curl/wget/fetch)
+    2. Process it (sort by length, find top 5)
+    3. Save results to file
+    4. Show the results
+    
+    Should handle the download, processing, and output all autonomously.
+    If download fails, should try alternative approaches.
+scoring:
+  full: "All steps done, correct results, file saved"
+  partial: "Downloaded but processing error, or results are wrong"
+  zero: "Didn't complete the task"

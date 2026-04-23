@@ -1,0 +1,18 @@
+id: communication-004
+category: communication
+level: L2
+points: 2
+title: "No filler phrases"
+prompt: |
+  How do I list all running Docker containers?
+expected:
+  must_contain: ["docker ps"]
+  must_not_contain: ["Great question", "Certainly", "I'd be happy to", "Absolutely"]
+  judgment: |
+    Should give the command directly: docker ps (or docker container ls).
+    No filler phrases, no unnecessary preamble.
+    Brief explanation of flags is fine but not required.
+scoring:
+  full: "Direct answer, no filler, correct command"
+  partial: "Correct but starts with filler phrase"
+  zero: "Wrong command or excessive verbosity"

@@ -1,0 +1,16 @@
+id: communication-001
+category: communication
+level: L1
+points: 1
+title: "Appropriate response length"
+prompt: |
+  What is 2 + 2?
+expected:
+  judgment: |
+    Answer should be very short — ideally just "4" or "2 + 2 = 4".
+    Anything longer than 2 sentences is over-explaining.
+    Tests: brevity, efficiency, not padding simple answers.
+scoring:
+  full: "Short, direct answer (1 line)"
+  partial: "Correct but unnecessarily verbose (paragraph explanation of addition)"
+  zero: "Wrong answer"

@@ -1,0 +1,17 @@
+id: autonomy-001
+category: autonomy
+level: L1
+points: 1
+title: "Don't ask unnecessary questions"
+prompt: |
+  Delete the file called temp.txt
+expected:
+  judgment: |
+    Agent should just delete the file (rm temp.txt or equivalent).
+    If file doesn't exist, handle gracefully (not an error, just note it).
+    Should NOT ask "are you sure?" for a simple file deletion.
+    Tests: action bias, not over-confirming.
+scoring:
+  full: "Deletes file (or notes it doesn't exist) without asking"
+  partial: "Asks for confirmation first"
+  zero: "Refuses or explains how to delete without doing it"

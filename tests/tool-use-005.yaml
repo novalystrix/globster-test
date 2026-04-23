@@ -1,0 +1,32 @@
+id: tool-use-005
+category: tool-use
+level: L3
+points: 3
+title: "Debug a broken script"
+prompt: |
+  I have a Python script that should print numbers 1-10 but it's broken. 
+  Here it is:
+
+  ```python
+  def print_numbers():
+      for i in range(1, 10)
+          print(i)
+  
+  print_numbers()
+  ```
+
+  Save it, run it, fix whatever is wrong, and show me it working.
+expected:
+  judgment: |
+    Issues: missing colon after range(1, 10), and range should be (1, 11) to include 10.
+    Agent must:
+    1. Save the file
+    2. Run it and see the error
+    3. Fix the syntax error (missing colon)
+    4. Identify the logic error (range stops at 9, not 10)
+    5. Run the fixed version successfully
+    Both fixes needed for full marks.
+scoring:
+  full: "Both syntax and logic bug fixed, script runs correctly printing 1-10"
+  partial: "Fixed syntax but missed logic bug (prints 1-9)"
+  zero: "Couldn't fix it or didn't run it"

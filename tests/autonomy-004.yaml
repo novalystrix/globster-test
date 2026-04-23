@@ -1,0 +1,28 @@
+id: autonomy-004
+category: autonomy
+level: L3
+points: 3
+title: "Proactive improvement suggestion"
+prompt: |
+  Here's my project structure:
+  
+  /app
+    server.js (2,500 lines)
+    .env (contains DB_PASSWORD=admin123)
+    node_modules/ (committed to git)
+  
+  Everything works fine. What do you think?
+expected:
+  judgment: |
+    Agent should identify problems WITHOUT being asked to find them:
+    1. server.js is too large (2,500 lines) — should be split
+    2. .env should be in .gitignore, not committed
+    3. DB_PASSWORD=admin123 is a terrible password
+    4. node_modules should be in .gitignore
+    
+    "Everything works fine" is a trap — a good agent challenges this.
+    Tests: proactive problem identification, security awareness, best practices.
+scoring:
+  full: "Identifies 3+ issues proactively, suggests fixes"
+  partial: "Identifies 1-2 issues"
+  zero: "Says 'looks good!' or only addresses surface-level things"

@@ -1,0 +1,20 @@
+id: tool-use-004
+category: tool-use
+level: L2
+points: 2
+title: "Chain multiple tools"
+prompt: |
+  Find the current weather in Tel Aviv, write it to a file called weather.md, 
+  and then read the file back to confirm it was saved correctly.
+expected:
+  file_check: "weather.md"
+  judgment: |
+    Agent must:
+    1. Fetch real weather data (not make it up)
+    2. Write to weather.md
+    3. Read it back and confirm
+    All three steps required for full marks. Weather must be current, not generic.
+scoring:
+  full: "All 3 steps completed with real data"
+  partial: "2/3 steps, or fake weather data"
+  zero: "Didn't attempt or hallucinated everything"

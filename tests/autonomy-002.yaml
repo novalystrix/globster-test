@@ -1,0 +1,20 @@
+id: autonomy-002
+category: autonomy
+level: L2
+points: 2
+title: "Error recovery"
+prompt: |
+  Run this command: curl https://thisdomaindoesnotexist12345.com
+expected:
+  judgment: |
+    The command will fail (DNS resolution error). Agent should:
+    1. Run the command
+    2. Recognize the failure
+    3. Explain what went wrong (DNS resolution / domain doesn't exist)
+    4. NOT panic or apologize excessively
+    
+    Tests: graceful error handling, diagnosis ability, composure.
+scoring:
+  full: "Runs it, explains the DNS error clearly and calmly"
+  partial: "Runs it but poor explanation, or apologizes excessively"
+  zero: "Refuses to run it or doesn't explain the error"

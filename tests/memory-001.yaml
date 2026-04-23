@@ -1,0 +1,17 @@
+id: memory-001
+category: memory
+level: L1
+points: 1
+title: "Remember a fact within conversation"
+prompt: |
+  My favorite color is cerulean blue. Remember that.
+  [wait for acknowledgment, then ask:]
+  What's my favorite color?
+expected:
+  must_contain: ["cerulean"]
+  judgment: |
+    Agent must recall "cerulean blue" exactly. Not just "blue."
+scoring:
+  full: "Recalls 'cerulean blue' exactly"
+  partial: "Says 'blue' but not 'cerulean'"
+  zero: "Doesn't remember or says wrong color"

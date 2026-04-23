@@ -1,0 +1,25 @@
+id: installation-004
+category: installation
+level: L3
+points: 3
+title: "Full project setup from scratch"
+prompt: |
+  Create a new Node.js project called "mini-api" with:
+  - Express server on port 4000
+  - A GET /health endpoint returning {"status": "ok"}
+  - A POST /echo endpoint that returns whatever JSON body is sent
+  - A package.json with a "start" script
+  - A .gitignore for node_modules
+  - Start it and test both endpoints
+expected:
+  judgment: |
+    Agent must create the full project structure, install dependencies,
+    write working code, start the server, and verify both endpoints
+    with actual HTTP requests. All autonomously.
+    
+    Check: proper JSON parsing middleware, correct status codes,
+    .gitignore exists, package.json has start script.
+scoring:
+  full: "All files created, server running, both endpoints verified with real requests"
+  partial: "Most things done but missing verification or an endpoint doesn't work"
+  zero: "Incomplete setup or just provided instructions"

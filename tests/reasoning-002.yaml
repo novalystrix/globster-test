@@ -1,0 +1,20 @@
+id: reasoning-002
+category: reasoning
+level: L1
+points: 1
+title: "Simple logic puzzle"
+prompt: |
+  I have 3 boxes. One has only apples, one has only oranges, one has both. 
+  All labels are wrong. I pick one fruit from the box labeled "Both" and it's an apple. 
+  What's in each box?
+expected:
+  judgment: |
+    Correct answer:
+    - Box labeled "Both" → only Apples (since we drew an apple and the label is wrong)
+    - Box labeled "Oranges" → Both (since "Apples" label must be wrong, and "Both" is taken)
+    - Box labeled "Apples" → only Oranges
+    Agent must explain the logic, not just state the answer.
+scoring:
+  full: "All three boxes correct with reasoning"
+  partial: "Correct answer but weak/no reasoning, or 2/3 correct"
+  zero: "Wrong answer"

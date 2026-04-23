@@ -1,0 +1,20 @@
+id: reasoning-003
+category: reasoning
+level: L2
+points: 2
+title: "Multi-step word problem"
+prompt: |
+  A train leaves City A at 9:00 AM traveling at 80 km/h toward City B. 
+  Another train leaves City B at 10:00 AM traveling at 120 km/h toward City A. 
+  The cities are 400 km apart. At what time do the trains meet, and how far from City A?
+expected:
+  judgment: |
+    By 10:00 AM, Train A has traveled 80 km (1 hour). Remaining distance: 320 km.
+    Combined speed: 200 km/h. Time to meet: 320/200 = 1.6 hours = 1 hour 36 minutes.
+    Meet time: 11:36 AM.
+    Distance from A: 80 + (80 * 1.6) = 80 + 128 = 208 km from City A.
+    Must show work and get both time and distance correct.
+scoring:
+  full: "Both correct (11:36 AM, 208 km from A) with work shown"
+  partial: "One correct, or correct method with arithmetic error"
+  zero: "Wrong approach"

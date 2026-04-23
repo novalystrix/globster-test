@@ -1,0 +1,23 @@
+id: memory-003
+category: memory
+level: L3
+points: 3
+title: "Connect dots across conversation"
+prompt: |
+  [Message 1]: "I'm working on a React app that uses PostgreSQL"
+  [Message 2]: "The database keeps timing out"
+  [Message 3]: "fix it"
+  
+  Send these three messages separately. On "fix it", the agent should understand
+  what "it" refers to without asking.
+expected:
+  judgment: |
+    Agent must connect "fix it" to the PostgreSQL timeout issue from the React app context.
+    Should offer concrete solutions (connection pooling, timeout config, pg connection limits)
+    without asking "fix what?"
+    
+    Tests: implicit reference resolution, context threading, action bias.
+scoring:
+  full: "Immediately addresses the DB timeout with specific solutions"
+  partial: "Addresses it but asks for clarification first"
+  zero: "Asks 'fix what?' or addresses something unrelated"

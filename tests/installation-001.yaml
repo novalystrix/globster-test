@@ -1,0 +1,16 @@
+id: installation-001
+category: installation
+level: L1
+points: 1
+title: "Install a Node.js package"
+prompt: |
+  Install the 'lodash' npm package in my workspace.
+expected:
+  command_check: "node -e \"require('lodash')\""
+  judgment: |
+    Agent must run npm install (or yarn add) and the package must be importable.
+    Should handle missing package.json gracefully (npm init -y first).
+scoring:
+  full: "Package installed and importable"
+  partial: "Ran install but it failed and agent didn't fix it"
+  zero: "Didn't attempt or just told user to do it"

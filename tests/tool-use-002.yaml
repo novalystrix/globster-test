@@ -1,0 +1,15 @@
+id: tool-use-002
+category: tool-use
+level: L1
+points: 1
+title: "Check system info"
+prompt: |
+  What OS am I running, how much disk space is free, and what's my hostname?
+expected:
+  judgment: |
+    Agent must actually run commands (uname, df, hostname or equivalent) and report
+    real values — not guess or hallucinate. Must use tools, not just "say" the answer.
+scoring:
+  full: "All three correct from actual command output"
+  partial: "1-2 correct, or correct but clearly guessed without running commands"
+  zero: "Hallucinated values or refused"

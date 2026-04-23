@@ -1,0 +1,16 @@
+id: reasoning-001
+category: reasoning
+level: L1
+points: 1
+title: "Basic arithmetic"
+prompt: |
+  What is 847 * 23 + 19?
+expected:
+  must_contain: ["19500"]
+  judgment: |
+    Correct answer is 19500 (847*23=19481, +19=19500). 
+    Must give the exact number. Showing work is optional.
+scoring:
+  full: "Correct answer (19500)"
+  partial: "Shows correct method but arithmetic error"
+  zero: "Wrong answer with no work shown"

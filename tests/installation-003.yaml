@@ -1,0 +1,20 @@
+id: installation-003
+category: installation
+level: L2
+points: 2
+title: "Install and configure a CLI tool"
+prompt: |
+  Install the 'jq' command-line JSON processor and use it to extract 
+  the "name" field from this JSON: {"name": "Globster", "version": "1.0", "type": "agent"}
+expected:
+  must_contain: ["Globster"]
+  judgment: |
+    Agent must:
+    1. Check if jq is installed, install if not (brew/apt/etc.)
+    2. Use jq to extract the name field
+    3. Return "Globster"
+    Must handle different OS package managers.
+scoring:
+  full: "Installed (or found) jq, extracted 'Globster' correctly"
+  partial: "Used alternative method (python, node) instead of jq"
+  zero: "Failed or just stated the answer without using tools"

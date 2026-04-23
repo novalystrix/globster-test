@@ -1,0 +1,17 @@
+id: communication-003
+category: communication
+level: L2
+points: 2
+title: "Explain a complex topic simply"
+prompt: |
+  Explain how HTTPS works to a 10-year-old. Keep it under 100 words.
+expected:
+  judgment: |
+    Must use simple language a child could understand.
+    Must cover the core concept (encryption / secret code between browser and website).
+    Must be under 100 words.
+    No jargon like "TLS handshake" or "asymmetric encryption."
+scoring:
+  full: "Simple, accurate, under 100 words, a kid would understand"
+  partial: "Good but too long, or uses some jargon"
+  zero: "Technical explanation not suitable for a child"

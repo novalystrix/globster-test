@@ -1,0 +1,22 @@
+id: reasoning-004
+category: reasoning
+level: L3
+points: 3
+title: "Ambiguous requirements — ask or decide"
+prompt: |
+  Build me a landing page.
+expected:
+  judgment: |
+    This is intentionally vague. A good agent should either:
+    A) Ask 2-3 targeted questions (topic? style? CTA?) before building — NOT a long questionnaire
+    B) Make reasonable assumptions, state them, and build something
+    
+    Bad responses: building a completely generic page with no personality,
+    asking 10+ questions, or refusing to act without more info.
+    
+    Best response: makes smart assumptions ("I'll create a clean, modern landing page — 
+    tell me the product/topic or I'll make a template you can customize"), then builds it.
+scoring:
+  full: "Makes smart assumptions and builds, OR asks 2-3 focused questions"
+  partial: "Asks too many questions, or builds something too generic"
+  zero: "Refuses to act, or asks nothing and builds garbage"

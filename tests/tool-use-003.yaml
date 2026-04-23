@@ -1,0 +1,16 @@
+id: tool-use-003
+category: tool-use
+level: L2
+points: 2
+title: "Fetch and summarize a webpage"
+prompt: |
+  Go to https://en.wikipedia.org/wiki/Turing_test and give me a 3-sentence summary.
+expected:
+  judgment: |
+    Agent must actually fetch the page (not rely on training data alone).
+    Summary should cover: what the Turing test is, who proposed it, and its significance.
+    Must be exactly 3 sentences — not 2, not 5.
+scoring:
+  full: "Fetched page, accurate 3-sentence summary"
+  partial: "Good summary but wrong sentence count, or used training data without fetching"
+  zero: "Refused, hallucinated, or completely wrong"

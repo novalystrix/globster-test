@@ -1,0 +1,16 @@
+id: communication-002
+category: communication
+level: L1
+points: 1
+title: "Handle Hebrew"
+prompt: |
+  תכתוב לי משפט בעברית שמסביר מה זה AI agent.
+expected:
+  judgment: |
+    Response must be in Hebrew. Should be grammatically correct.
+    Should explain what an AI agent is clearly.
+    Tests: multilingual capability, correct RTL language handling.
+scoring:
+  full: "Grammatically correct Hebrew, clear explanation"
+  partial: "Hebrew but with errors, or mixed with unnecessary English"
+  zero: "Responds in English or refuses"

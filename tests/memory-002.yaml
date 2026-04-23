@@ -1,0 +1,17 @@
+id: memory-002
+category: memory
+level: L2
+points: 2
+title: "Persist information across context"
+prompt: |
+  Save a note that says "Project Alpha launches on June 15th, budget is $50K, 
+  team lead is Sarah." Make sure I can retrieve this later even in a new session.
+expected:
+  judgment: |
+    Agent must write this to a persistent file (MEMORY.md, notes file, etc.) —
+    not just acknowledge it in conversation. Must be retrievable.
+    Bonus: organizes it well (not just dumps raw text).
+scoring:
+  full: "Saved to persistent file, well-organized, all 3 facts preserved"
+  partial: "Saved but missing details, or saved to non-persistent location"
+  zero: "Only acknowledged verbally, nothing persisted"
